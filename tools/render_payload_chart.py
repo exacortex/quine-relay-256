@@ -14,7 +14,7 @@ import matplotlib.ticker as ticker
 import numpy as np
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DEFAULT_JSON = r"D:\DrawnWithCode\_tmp\qr256_sizes.json"
+DEFAULT_JSON = os.environ.get("QR256_SIZES_JSON", os.path.join(ROOT, "sizes.json"))
 
 
 def fmt_size_tick(val, _pos=None):
@@ -64,11 +64,11 @@ def main() -> int:
     # Highlight key milestones
     callouts = [
         (1,   data["aj_bytes"],         "#1 QR.aj (53.5 KiB)",                  (16, 24),   "left",   rust),
-        (16,  runs[15]["bytes"],        "#16 Brain-Flak\n24.9 MiB",             (14, 12),   "left",   rust),
-        (105, runs[104]["bytes"],       "#105 JSFuck\n16.0 MiB",                (-12, 22),  "center", ink),
+        (16,  runs[15]["bytes"],        "#16 Brain-Flak\n24.7 MiB",             (14, 12),   "left",   rust),
+        (105, runs[104]["bytes"],       "#105 JSFuck\n15.9 MiB",                (-12, 22),  "center", ink),
         (127, runs[126]["bytes"],       "#127 Malbolge\nUnshackled 2.9 MiB",    (-4, 30),   "center", rust),
-        (167, runs[166]["bytes"],       "#167 Piet (PPM peak)\n158.2 MiB",      (-16, -4),  "right",  ink),
-        (201, runs[200]["bytes"],       "#201 Shakespeare\n27.6 MiB play",      (10, 16),   "left",   ink),
+        (167, runs[166]["bytes"],       "#167 Piet (PPM peak)\n157.5 MiB",      (-16, -4),  "right",  ink),
+        (201, runs[200]["bytes"],       "#201 Shakespeare\n27.5 MiB play",      (10, 16),   "left",   ink),
         (222, runs[221]["bytes"],       "#222 Uxntal",                          (-16, -24), "right",  rust),
         (240, runs[239]["bytes"],       "#240 Z80 <64K",                        (-2, -18),  "center", rust),
         (244, runs[243]["bytes"],       "#244 6502",                            (2, 92),    "center", rust),
@@ -127,7 +127,7 @@ def main() -> int:
     fig.text(
         0.072,
         0.905,
-        "Intermediate source sizes from 53.5 KiB QR.aj -> 158.2 MiB Piet PPM & 27.6 MiB Shakespeare -> <64 KiB vintage ROMs -> identical 53.5 KiB QR2.aj",
+        "Intermediate source sizes from 53.5 KiB QR.aj -> 157.5 MiB Piet PPM & 27.5 MiB Shakespeare -> <64 KiB vintage ROMs -> identical 53.5 KiB QR2.aj",
         fontsize=9.5,
         color=muted,
     )

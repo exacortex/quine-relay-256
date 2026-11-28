@@ -23,8 +23,8 @@ MAME_128 = %w[
 # All 128 languages from mame/quine-relay (Ubuntu 26.04) are included on the same upstream tools.
 
 # Classic languages retired from earlier Ubuntu editions of mame/quine-relay
-# (16 of 20 historical retirees restored here).
-TOTAL_MAME_RETIREES = 20
+# (16 of 19 historical retirees restored here).
+TOTAL_MAME_RETIREES = 19
 RESTORED_MAME = [
   "AspectC++", "Parrot asm (PASM)", "Boo", "Maxima", "Gri", "UCBLogo",
   "GNU Smalltalk", "Julia", "Dafny", "Generator Scripting Language",
@@ -45,8 +45,9 @@ CUT_OURS = [
 UPSTREAM_FORMAT_NOTES = %w[FORTRAN77 Gzip JSFuck Ook!] + ["WebAssembly (Binary format)"]
 
 NOTES = {
+  "K" => "ngn/k (vendored upstream archive; see vendor/README)",
   "Perl 6" => "renamed Raku in 2019; its own language, separate from Perl 5",
-  "Malbolge Unshackled" => "unbounded Malbolge (CC0 Unshackled.c / Unshackled-20.c; verified with dual-interpreter parity and stdin-invariance tests)",
+  "Malbolge Unshackled" => "unbounded Malbolge (CC0 Unshackled.c / Unshackled-20.c; verified stdin-invariant across empty, random, and flooded stdin with dual-interpreter parity)",
 }
 UPSTREAM_FORMAT_NOTES.each do |name|
   NOTES[name] ||= "included from upstream mame/quine-relay"
@@ -62,6 +63,9 @@ raise "missing MAME_128 step: #{ (MAME_128 - step_names).inspect }" unless (MAME
 raise "missing RESTORED_MAME step: #{ (RESTORED_MAME - step_names).inspect }" unless (RESTORED_MAME - step_names).empty?
 raise "missing Malbolge Unshackled!" unless step_names.include?("Malbolge Unshackled")
 raise "expected 256 steps, got #{ step_names.size }" unless step_names.size == 256
+az_key = ->(n) { n.gsub(/[^a-z0-9]/i, "").downcase }
+az_breaks = step_names.each_with_index.select { |n, i| az_key[n] > az_key[step_names[(i + 1) % step_names.size]] }
+raise "A-Z order violation: #{az_breaks.inspect}" unless az_breaks.size == 1 && az_breaks[0][0] == "zsh"
 
 mame_count = MAME_128.size
 retiree_count = RESTORED_MAME.size

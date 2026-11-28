@@ -7,7 +7,7 @@ src.scan(/^class (\w+) < CodeGen\b(.*?)^end\n/m) do |cls, body|
   line = body[/^\s*File\s*=\s*(.+)$/, 1] or next
   line.scan(/"([^"]+)"/).flatten.each do |f|
     bad << "#{f}: #{seen[f]} and #{cls}" if seen[f]
-    bad << "#{f}: #{cls} uses a reserved name" if %w(QR.rb QR2.rb).include?(f) && cls != "Ruby_"
+    bad << "#{f}: #{cls} uses a reserved name" if %w(QR.aj QR2.aj).include?(f) && cls != "AspectJ"
     seen[f] ||= cls
   end
 end

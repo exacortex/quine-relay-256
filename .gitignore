@@ -30,4 +30,19 @@ tmp.*proj
 /bin/
 /obj/
 
+# compiler build folders created during make
+/Mercury/
+/.koka/
+/.obnc/
+/dafny-out/
+/frege-out/
+/purs_out/
+/build/
+/.build/
+/__pycache__/
+/target/
+/Clean System Files/
+/qr_effekt_out/
+/qr_vale_out/
+
 .*.cache

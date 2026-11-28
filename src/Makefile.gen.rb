@@ -83,7 +83,8 @@ CLEAN_DIRS = %w[
   dafny-out frege-out purs_out bin obj qrgleam/build qr_cs/bin qr_cs/obj qr_vb/bin qr_vb/obj
 ]
 EXTRA_CLEAN_DIRS = [
-  "'Clean System Files'", "target", "qr_effekt_out", "qr_vale_out"
+  "'Clean System Files'", "target", "qr_effekt_out", "qr_vale_out",
+  "build", ".build", "__pycache__",
 ]
 
 OUT << <<-END

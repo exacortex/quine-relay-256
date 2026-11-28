@@ -584,7 +584,7 @@ def compile_step(buf, step)
   when "Gluon"
     buf.byte(23).str("let io = import! std.io\nio.print r").str("\n").str("###").varint(1)
   when "Kipple"
-    buf.byte(16).str("").str("[\\x00-\\x09\\x0b-\\x21\\x23-\\x5a\\x5e-\\x7f]+|.").str("\n\"[\\]").str("").str(">i").str('i<"').str('"').str(" ").str(" (i i>o)")
+    buf.byte(16).str("").str("[\\x00-\\x09\\x0b-\\x21\\x23-\\x5a\\x5e-\\x7f]+|.").str("\n\"[\\]").str("").str(">a").str('a<"').str('"').str(" ").str(" (a a>o)")
   when "K"      then buf.byte(25)
   when "Hope"
     buf.byte(26).str('write "').str("\";\n").str("").str("").varint(94).varint(1)
@@ -779,21 +779,18 @@ aj_src << min_eng
 raise "QR.aj contains forbidden ':}' for Arturo!" if aj_src.include?(":}")
 raise "QR.aj contains non-printable byte!" if aj_src =~ /[^\n\x20-\x7e]/
 
-File.binwrite(OUT_AJ_PATH, aj_src)
-z_aj = Zlib::Deflate.deflate(aj_src.b, 9)
-$stderr.puts format(
-  "Wrote %s: total=%d B, zlib(QR.aj)=%d B (blob raw=%d B -> b91=%d B; eng min=%d B)",
-  OUT_AJ_PATH, aj_src.bytesize, z_aj.bytesize, raw_blob.bytesize, b91_blob.bytesize, min_eng.bytesize
-)
-
-# Hard < 64,000 B ROM guard for the three 16-bit 64 KiB VM targets (Asm6502, Z80Asm, Uxntal)
+# Hard < 64,000 B ROM guard for the three 16-bit 64 KiB VM targets (Asm6502, Z80Asm, Uxntal).
+# Run BEFORE writing OUT_AJ_PATH so a failed guard never leaves an unchecked QR.aj on disk.
 ROM_GUARD = (ENV["ROM_GUARD"] || 64000).to_i
 rom_limits = { "Asm6502" => 65012, "Z80Asm" => 64991, "Uxntal" => 65280 }
+rom_reports = []
+seen_roms = []
 cur_rom = aj_src.dup
-ordered[0, 30].each do |st|
+ordered.each do |st|
   st.check.call(cur_rom)
   nxt_rom = eval_step(st, cur_rom)
   if rom_limits.key?(st.name)
+    seen_roms << st.name
     bin_sz = nil
     case st.name
     when "Asm6502"
@@ -819,8 +816,18 @@ ordered[0, 30].each do |st|
       end
     end
     limit = rom_limits[st.name]
-    $stderr.puts format("ROM guard %-8s: %d B / %d B (guard < %d B, spare=%d B)", st.name, bin_sz, limit, ROM_GUARD, limit - bin_sz)
+    rom_reports << format("ROM guard %-8s: %d B / %d B (guard < %d B, spare=%d B)", st.name, bin_sz, limit, ROM_GUARD, limit - bin_sz)
     raise "#{st.name} ROM GUARD FAILED: #{bin_sz} B >= #{ROM_GUARD} B!" if bin_sz >= ROM_GUARD
+    break if seen_roms.size == rom_limits.size
   end
   cur_rom = nxt_rom
 end
+raise "ROM guard missed targets: #{(rom_limits.keys - seen_roms).inspect}" unless seen_roms.size == rom_limits.size
+
+File.binwrite(OUT_AJ_PATH, aj_src)
+z_aj = Zlib::Deflate.deflate(aj_src.b, 9)
+$stderr.puts format(
+  "Wrote %s: total=%d B, zlib(QR.aj)=%d B (blob raw=%d B -> b91=%d B; eng min=%d B)",
+  OUT_AJ_PATH, aj_src.bytesize, z_aj.bytesize, raw_blob.bytesize, b91_blob.bytesize, min_eng.bytesize
+)
+rom_reports.each { |line| $stderr.puts line }

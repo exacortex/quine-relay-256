@@ -2,7 +2,7 @@
 
 Every step of the relay, in exact A–Z run order, from the [AspectJ seed](README.md) through all 256 steps. See [RECORDS.md](RECORDS.md) for how upstream entries and fork additions are counted.
 
-**Totals: 256 steps = all 128 languages from `mame/quine-relay` (run on the same upstream tools) + 128 additions in this fork (16/20 restored historical `mame` languages + Malbolge Unshackled + 111 additional upstream-toolchain languages).**
+**Totals: 256 steps = all 128 languages from `mame/quine-relay` (run on the same upstream tools) + 128 additions in this fork (16/19 restored historical `mame` languages + Malbolge Unshackled + 111 additional upstream-toolchain languages).**
 
 | # | Language | Origin | Note |
 |---|---|---|---|
@@ -112,7 +112,7 @@ Every step of the relay, in exact A–Z run order, from the [AspectJ seed](READM
 | 104 | Jq | mame/quine-relay |  |
 | 105 | JSFuck | mame/quine-relay | included from upstream mame/quine-relay |
 | 106 | Julia | this fork | retired from earlier Ubuntu editions of mame/quine-relay; restored here |
-| 107 | K (ngn/k) | this fork |  |
+| 107 | K | this fork | ngn/k (vendored upstream archive; see vendor/README) |
 | 108 | Kipple | this fork |  |
 | 109 | Klong | this fork |  |
 | 110 | Koka | this fork |  |
@@ -132,7 +132,7 @@ Every step of the relay, in exact A–Z run order, from the [AspectJ seed](READM
 | 124 | M4 | mame/quine-relay |  |
 | 125 | Macaulay2 | this fork |  |
 | 126 | Makefile | mame/quine-relay |  |
-| 127 | Malbolge Unshackled | this fork | unbounded Malbolge (CC0 Unshackled.c / Unshackled-20.c; verified with dual-interpreter parity and stdin-invariance tests) |
+| 127 | Malbolge Unshackled | this fork | unbounded Malbolge (CC0 Unshackled.c / Unshackled-20.c; verified stdin-invariant across empty, random, and flooded stdin with dual-interpreter parity) |
 | 128 | Mathics | this fork |  |
 | 129 | Maxima | this fork | retired from earlier Ubuntu editions of mame/quine-relay; restored here |
 | 130 | Mercury | this fork |  |

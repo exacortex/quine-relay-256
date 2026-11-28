@@ -60,13 +60,13 @@ MILESTONES = [
 
 # Representative payload curve anchor sizes (step -> bytes) for --demo mode
 DEMO_ANCHORS = [
-    (1, 54_812), (2, 710_423), (10, 346_964), (16, 26_067_446),
-    (25, 2_442_046), (59, 708_888), (70, 251_226), (85, 185_608),
-    (103, 205_139), (105, 16_740_100), (110, 234_507), (125, 167_117),
-    (127, 3_080_162), (140, 376_251), (166, 144_641), (167, 165_899_154),
-    (185, 475_261), (200, 270_532), (201, 28_988_217), (215, 149_785),
-    (222, 136_874), (231, 53_450), (240, 50_494), (244, 81_565),
-    (247, 91_100), (253, 65_403), (255, 56_230), (256, 54_916),
+    (1, 54_812), (2, 708_033), (10, 345_330), (16, 25_938_938),
+    (25, 2_430_001), (59, 704_402), (70, 249_506), (85, 184_656),
+    (103, 204_087), (105, 16_631_347), (110, 232_431), (125, 166_341),
+    (127, 3_062_113), (140, 375_062), (166, 144_005), (167, 165_166_482),
+    (185, 473_178), (200, 269_315), (201, 28_855_230), (215, 149_221),
+    (222, 136_364), (231, 53_314), (240, 50_329), (244, 81_315),
+    (247, 91_176), (253, 65_399), (255, 56_226), (256, 54_916),
 ]
 
 DEMO_SNIPPETS = {
@@ -76,44 +76,45 @@ DEMO_SNIPPETS = {
         "aspect Q{static byte[]D;static int P;before():execution(void QR.main(..)){init();}}",
     ],
     "Chapel": [
-        "use IO;proc main(){var s=\"\"\"...",
-        "write(s);}",
+        "use IO;const s='''\"module QR",
+        "import StdEnv",
+        "Start w",
     ],
     "JSFuck": [
-        "[][(![]+[])[+[]]+(![]+[])[!+[]+!+[]]+(![]+[])[+!+[]]+(!![]+[])[+[]]][([][(![]+[])...",
-        "+(+!+[]+[+!+[]]+(!![]+[])[!+[]+!+[]+!+[]]+[!+[]+!+[]]+[+[]])+[])[+!+[]]+...",
-        "(16,740,100 bytes strictly using []()!+)",
+        "[][(![]+[])[[+!+[]]]+(!![]+[])[[+[]]]][([][(![]+[])[[+!+[]]]+(!![]+[])[[+[]]]]+",
+        "[])[[+!+[]+!+[]+!+[]]]+([][(![]+[])[[+!+[]]]+...",
+        "(16,631,347 bytes strictly using []()!+)",
     ],
     "Malbolge Unshackled": [
-        "(=<`#9]~6ZY327Uv4-QsqpMn&+Ij\"'E%e{Ab~w=_:]Kw%o44Uqp0/Q?xNvL:`H%c#DD2^WV>gY;Nj3?",
-        "(&%$#\"!~}|{zyxwvutsrqponmlkjihgfedcba`_^]\\[ZYXWVUTSRQPONMLKJIHGFEDCBA@?>=<;:987",
-        "(3,080,162 bytes — zero '/' ops, dual-interpreter CC0 verified)",
+        "btOA#98=<}:W8yx/vQ,b*<(L]+$)(iDCfA\"?aw=;z\\q%5tVVUjo{m,>**hJJ%dFF!mB^|zUy=;*)...",
+        "ts7R^nIH00/{VgeS(b=&_@]o=<}:32Uww...",
+        "(3,062,113 bytes — stdin-invariant, dual-interpreter CC0 verified)",
     ],
     "Piet": [
-        "P6  432029 128 255  [165,899,154 bytes raw RGB PPM codel grid]",
-        "000000 ffffff 00c0ff c000ff ff0000 00ff00 c0c000 ... [npiet codels]",
+        "P6  430121 128 255  [165,166,482 bytes raw RGB PPM codel grid]",
+        "ffc0c0 ff0000 ffc0ff ffc0c0 ff0000 ffc0ff ... [npiet codels]",
     ],
     "Shakespeare": [
         "The Relay of Quine.",
-        "Ajax, a young man.   Ford, a trustworthy old man.",
-        "[Enter Ajax and Ford]  Ajax: Thou art as bad as the sum of a cat and a...",
+        "Ajax, a man.",
+        "Ford, a man.   Act i: Quine.",
     ],
     "Uxntal": [
         "|0100 ;pre ;p JSR2 ;z @l DUP2 ;ze EQU2 ;d JCN2 LDAk #00 STZ INC2...",
-        "@t 41 42 43 44 45 46 47 48 ...   (ROM 45,626 B / 65,280 B)",
+        "@t 41 42 43 44 45 46 47 48 ...   (ROM 45,456 B / 65,280 B)",
     ],
     "Z80 asm": [
         " org 0100h / ld hl,msg / loop: ld a,(hl) / or a / jr z,done / call 5",
-        ' db "const s=@import(\\"std\\");pub fn main()!void{..." (COM 50,152 B / 64,991 B)',
+        ' db "const s=@import(\\"std\\");pub fn main()!void{..." (COM 49,987 B / 64,991 B)',
     ],
     "6502 asm": [
         ' .byt "sim65",2,0,2,$00,$02,$00,$02  * = $0200  ldx #$ff  txs  jsr emit',
-        ' .byt ".global _start",".text",10,"_start:",10,...  (BIN 45,842 B / 65,012 B)',
+        ' .byt ".global _start",".text",10,"_start:",10,...  (BIN 45,787 B / 65,012 B)',
     ],
     "ArnoldC": [
         "IT'S SHOWTIME",
         "DO IT NOW m0",
-        'TALK TO THE HAND "s: {:import stdlib..."  YOU HAVE BEEN TERMINATED',
+        "YOU HAVE BEEN TERMINATED / LISTEN TO ME VERY CAREFULLY m0 ...",
     ],
     "AspectC++": [
         "#include<cstdio>",
@@ -503,7 +504,7 @@ def render_banner_256() -> list[str]:
     ]
 
 
-def print_victory_card(state: RelayState) -> None:
+def print_victory_card(state: RelayState, demo: bool = False) -> None:
     dt = time.monotonic() - state.start_ts
     aj_path = os.path.join(state.root, "QR.aj")
     aj_sz = os.path.getsize(aj_path) if os.path.exists(aj_path) else 54_812
@@ -522,13 +523,22 @@ def print_victory_card(state: RelayState) -> None:
         print(f"{pad}{ln}")
     print()
     print(f"{C_BRASS}╭{'─' * 70}╮{C_RESET}")
-    print(box_line(f"{C_BOLD}{C_GREEN}● QUINE RELAY 256 — VERIFIED ROUND-TRIP COMPLETE{C_RESET}"))
-    print(f"{C_BRASS}├{'─' * 70}┤{C_RESET}")
-    print(box_line(f"{C_BONE}Steps:{C_RESET}   256 / 256 Strict A–Z (128 upstream + 128 fork)"))
-    print(box_line(f"{C_BONE}Match:{C_RESET}   diff -s QR.aj QR2.aj -> identical ({aj_sz:,} B)"))
-    print(box_line(f"{C_BONE}Hashes:{C_RESET}  sha256sum --quiet -c SHA256SUMS -> 256 / 256 OK"))
-    print(box_line(f"{C_BONE}Peak:{C_RESET}    {fmt_bytes(state.peak_bytes)} ({state.peak_label})"))
-    print(box_line(f"{C_BONE}Elapsed:{C_RESET} {fmt_dur(dt).strip()}  ·  QR.aj sha256: {sha8}..."))
+    if demo:
+        print(box_line(f"{C_BOLD}{C_BRASS}● QUINE RELAY 256 — DEMO PREVIEW COMPLETE (no build executed){C_RESET}"))
+        print(f"{C_BRASS}├{'─' * 70}┤{C_RESET}")
+        print(box_line(f"{C_BONE}Steps:{C_RESET}   256 / 256 Strict A–Z (128 upstream + 128 fork)"))
+        print(box_line(f"{C_BONE}Preview:{C_RESET} simulated progress from measured Lap A sizes ({aj_sz:,} B)"))
+        print(box_line(f"{C_BONE}Verify:{C_RESET}  run without --demo to execute make check & SHA256SUMS"))
+        print(box_line(f"{C_BONE}Peak:{C_RESET}    {fmt_bytes(state.peak_bytes)} ({state.peak_label})"))
+        print(box_line(f"{C_BONE}Elapsed:{C_RESET} {fmt_dur(dt).strip()}  ·  QR.aj sha256: {sha8}..."))
+    else:
+        print(box_line(f"{C_BOLD}{C_GREEN}● QUINE RELAY 256 — VERIFIED ROUND-TRIP COMPLETE{C_RESET}"))
+        print(f"{C_BRASS}├{'─' * 70}┤{C_RESET}")
+        print(box_line(f"{C_BONE}Steps:{C_RESET}   256 / 256 Strict A–Z (128 upstream + 128 fork)"))
+        print(box_line(f"{C_BONE}Match:{C_RESET}   diff -s QR.aj QR2.aj -> identical ({aj_sz:,} B)"))
+        print(box_line(f"{C_BONE}Hashes:{C_RESET}  sha256sum --quiet -c SHA256SUMS -> 256 / 256 OK"))
+        print(box_line(f"{C_BONE}Peak:{C_RESET}    {fmt_bytes(state.peak_bytes)} ({state.peak_label})"))
+        print(box_line(f"{C_BONE}Elapsed:{C_RESET} {fmt_dur(dt).strip()}  ·  QR.aj sha256: {sha8}..."))
     print(f"{C_BRASS}╰{'─' * 70}╯{C_RESET}")
     print()
 
@@ -572,9 +582,9 @@ def run_demo(state: RelayState, fast: bool = False) -> int:
     finally:
         sys.stdout.write("\x1b[?25h\x1b[?1049l")
         sys.stdout.flush()
-    state.peak_bytes = max(state.peak_bytes, 165_899_154)
+    state.peak_bytes = max(state.peak_bytes, 165_166_482)
     state.peak_label = "#167 Piet (QR.ppm)"
-    print_victory_card(state)
+    print_victory_card(state, demo=True)
     return 0
 
 
@@ -617,6 +627,11 @@ def run_live(state: RelayState) -> int:
     def handle_sig(signum, _frame):
         try:
             proc.terminate()
+            try:
+                proc.wait(timeout=3)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait(timeout=2)
         except Exception:
             pass
         sys.stdout.write("\x1b[?25h\x1b[?1049l")
@@ -659,10 +674,15 @@ def main() -> int:
 
     if not demo:
         if plain or not sys.stdout.isatty() or os.environ.get("CI") == "true" or os.environ.get("NO_COLOR"):
-            if sys.stdin and sys.stdin.isatty():
+            try:
                 devnull = os.open(os.devnull, os.O_RDONLY)
-                os.dup2(devnull, 0)
-                os.close(devnull)
+                try:
+                    os.dup2(devnull, 0)
+                finally:
+                    if devnull != 0:
+                        os.close(devnull)
+            except OSError:
+                pass
             os.chdir(REPO_ROOT)
             os.execvp("make", ["make", "check", "-j", "10000"])
 

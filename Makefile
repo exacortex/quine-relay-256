@@ -916,17 +916,17 @@ QR.jl: QR.jsfuck
 
 QR.k.k: QR.jl
 	@echo
-	@echo "###############################"
-	@echo "##  106: Julia -> K (ngn/k)  ##"
-	@echo "###############################"
+	@echo "#######################"
+	@echo "##  106: Julia -> K  ##"
+	@echo "#######################"
 	@echo
 	julia QR.jl > QR.k.k
 
 QR.kpl: QR.k.k
 	@echo
-	@echo "################################"
-	@echo "##  107: K (ngn/k) -> Kipple  ##"
-	@echo "################################"
+	@echo "########################"
+	@echo "##  107: K -> Kipple  ##"
+	@echo "########################"
 	@echo
 	ngnk QR.k.k < /dev/null > QR.kpl
 
@@ -936,7 +936,7 @@ QR.kg: QR.kpl
 	@echo "##  108: Kipple -> Klong  ##"
 	@echo "############################"
 	@echo
-	cipple QR.kpl > QR.kg
+	cipple QR.kpl < /dev/null > QR.kg
 
 qr.kk: QR.kg
 	@echo
@@ -2209,7 +2209,7 @@ QR2.aj: QR.cc
 clean:
 	@mv QR.aj quine-relay.aj
 	rm -f qr QR qr.* QR.* QRP.* QR2.aj qrgleam/src/qr.gleam qrpony/main.pony qrpony.out qr_cs/QR.cs qr_vb/QR.vb *.class gst.im QR_ec* qr_mercury* qrkoka qrchpl qrroc tmp.*proj work-obj93.cf QRMUMPS.* .apl.history QR.qbe.s QR.mth.c QR.gro QR.wasm QR.ook.bf qr_austral QR.amx qr.com
-	rm -rf Mercury .koka .obnc dafny-out frege-out purs_out bin obj qrgleam/build qr_cs/bin qr_cs/obj qr_vb/bin qr_vb/obj 'Clean System Files' target qr_effekt_out qr_vale_out
+	rm -rf Mercury .koka .obnc dafny-out frege-out purs_out bin obj qrgleam/build qr_cs/bin qr_cs/obj qr_vb/bin qr_vb/obj 'Clean System Files' target qr_effekt_out qr_vale_out build .build __pycache__
 	@mv quine-relay.aj QR.aj
 
 watch:

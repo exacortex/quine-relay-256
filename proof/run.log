@@ -695,15 +695,15 @@ jq -r -n -f QR.jq > QR.jsfuck
 
 ulimit -s unlimited && nodejs --stack_size=100000 QR.jsfuck > QR.jl
 
-###############################
-##  106: Julia -> K (ngn/k)  ##
-###############################
+#######################
+##  106: Julia -> K  ##
+#######################
 
 julia QR.jl > QR.k.k
 
-################################
-##  107: K (ngn/k) -> Kipple  ##
-################################
+########################
+##  107: K -> Kipple  ##
+########################
 
 ngnk QR.k.k < /dev/null > QR.kpl
 
@@ -711,7 +711,7 @@ ngnk QR.k.k < /dev/null > QR.kpl
 ##  108: Kipple -> Klong  ##
 ############################
 
-cipple QR.kpl > QR.kg
+cipple QR.kpl < /dev/null > QR.kg
 
 ##########################
 ##  109: Klong -> Koka  ##
@@ -1099,7 +1099,7 @@ Copyright (c) 1993-2021 by Florian Klaempfl and others
 Target OS: Linux for x86-64
 Compiling QR.pas
 Linking QR
-1448 lines compiled, 0.2 sec
+1442 lines compiled, 0.2 sec
 ./QR > QR.pawn
 
 ###########################
@@ -1196,11 +1196,11 @@ spin -T QR.pr > QRP.purs
 purs compile -o purs_out QRP.purs '/opt/purs/lib/*/src/**/*.purs'
 [ 1 of 57] Compiling Type.Proxy
 [ 2 of 57] Compiling Record.Unsafe
-[ 4 of 57] Compiling Data.Unit
 [ 3 of 57] Compiling Data.Void
+[ 4 of 57] Compiling Data.Unit
 [ 5 of 57] Compiling Data.NaturalTransformation
-[ 6 of 57] Compiling Data.Boolean
-[ 7 of 57] Compiling Control.Semigroupoid
+[ 6 of 57] Compiling Control.Semigroupoid
+[ 7 of 57] Compiling Data.Boolean
 [ 8 of 57] Compiling Control.Category
 [ 9 of 57] Compiling Data.Symbol
 [10 of 57] Compiling Data.Semiring
@@ -1217,10 +1217,10 @@ purs compile -o purs_out QRP.purs '/opt/purs/lib/*/src/**/*.purs'
 [21 of 57] Compiling Data.Ord
 [22 of 57] Compiling Data.DivisionRing
 [23 of 57] Compiling Data.Field
+[24 of 57] Compiling Data.Reflectable
 [25 of 57] Compiling Data.Bounded
-[24 of 57] Compiling Data.Function
-[26 of 57] Compiling Data.Reflectable
-[27 of 57] Compiling Data.Monoid
+[26 of 57] Compiling Data.Monoid
+[27 of 57] Compiling Data.Function
 [28 of 57] Compiling Data.Functor
 [29 of 57] Compiling Control.Apply
 [30 of 57] Compiling Data.Monoid.Generic
@@ -1229,28 +1229,28 @@ purs compile -o purs_out QRP.purs '/opt/purs/lib/*/src/**/*.purs'
 [33 of 57] Compiling Control.Bind
 [34 of 57] Compiling Control.Monad
 [35 of 57] Compiling Prelude
-[36 of 57] Compiling Data.Semigroup.Generic
-[37 of 57] Compiling Data.Show.Generic
-[38 of 57] Compiling Effect
-[39 of 57] Compiling Data.Monoid.Endo
-[40 of 57] Compiling Data.Semiring.Generic
+[36 of 57] Compiling Data.Eq.Generic
+[37 of 57] Compiling Data.Ord.Generic
+[38 of 57] Compiling Data.Semigroup.Generic
+[39 of 57] Compiling Data.Ring.Generic
+[40 of 57] Compiling Data.Monoid.Multiplicative
 [41 of 57] Compiling Data.HeytingAlgebra.Generic
-[42 of 57] Compiling Data.Monoid.Multiplicative
-[43 of 57] Compiling Data.Ord.Generic
-[44 of 57] Compiling Data.Ring.Generic
-[45 of 57] Compiling Data.Semigroup.First
-[46 of 57] Compiling Data.Monoid.Disj
+[42 of 57] Compiling Data.Monoid.Additive
+[43 of 57] Compiling Data.Show.Generic
+[44 of 57] Compiling Data.Semigroup.First
+[45 of 57] Compiling Data.Monoid.Disj
+[46 of 57] Compiling Effect
 [47 of 57] Compiling Data.Monoid.Conj
-[48 of 57] Compiling Data.Monoid.Additive
-[49 of 57] Compiling Data.Eq.Generic
+[48 of 57] Compiling Data.Semiring.Generic
+[49 of 57] Compiling Data.Monoid.Endo
 [50 of 57] Compiling Data.Semigroup.Last
 [51 of 57] Compiling Data.Monoid.Dual
-[52 of 57] Compiling Effect.Uncurried
-[53 of 57] Compiling Effect.Console
+[52 of 57] Compiling Effect.Unsafe
+[53 of 57] Compiling Effect.Uncurried
 [54 of 57] Compiling Effect.Class
-[55 of 57] Compiling Effect.Unsafe
-[56 of 57] Compiling QRP
-[57 of 57] Compiling Effect.Class.Console
+[55 of 57] Compiling Effect.Console
+[57 of 57] Compiling QRP
+[56 of 57] Compiling Effect.Class.Console
 node purs_out/QRP/index.js > QR.arr
 rm -rf purs_out
 
@@ -1360,7 +1360,7 @@ rm -f QR
 ############################
 
 roc build --output qrroc QR.roc
-[1;32m0[0m errors and [1;32m0[0m warnings found in 457 ms while successfully building:
+[1;32m0[0m errors and [1;32m0[0m warnings found in 1417 ms while successfully building:
 
     qrroc
 ./qrroc > QR.rock
@@ -1565,7 +1565,7 @@ ruby vendor/unlambda.rb QR.unl > QR.tal
 ########################
 
 uxnasm QR.tal QR.rom
-Assembled QR.rom in 44.56kb(70.28% used), 10 labels, 0 macros.
+Assembled QR.rom in 44.39kb(70.02% used), 10 labels, 0 macros.
 uxncli QR.rom > QR.vlang.v
 Loaded QR.rom
 rm -f QR.rom
@@ -1581,6 +1581,9 @@ v run QR.vlang.v > QR.vala
 #########################
 
 valac QR.vala
+/usr/local/share/quine-relay/QR.vala.c: In function '_vala_main':
+/usr/local/share/quine-relay/QR.vala.c:455:53: warning: trigraph '??!' ignored, use '-trigraphs' to enable [-Wtrigraphs]
+  455 | "%\\}^o]8U~Ws$L4VQO7^K!?2K89S@bf;hL(6,WI;>cg>98rEurN??!&ffrGpX@l$YKQj4i" \
 ./QR > QR.vale
 
 ###########################
@@ -1633,7 +1636,7 @@ DOTNET_NOLOGO=1 dotnet run --project qr_vb > QR.wasm
 #####################################################################
 
 node --experimental-wasi-unstable-preview1 vendor/wasi-runtime.js QR.wasm > QR.wat
-(node:5038) ExperimentalWarning: WASI is an experimental feature and might change at any time
+(node:5013) ExperimentalWarning: WASI is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 ####################################################
@@ -1642,7 +1645,7 @@ node --experimental-wasi-unstable-preview1 vendor/wasi-runtime.js QR.wasm > QR.w
 
 wat2wasm QR.wat -o QR.wat.wasm
 node --experimental-wasi-unstable-preview1 vendor/wasi-runtime.js QR.wat.wasm > QR.ws
-(node:5052) ExperimentalWarning: WASI is an experimental feature and might change at any time
+(node:5027) ExperimentalWarning: WASI is an experimental feature and might change at any time
 (Use `node --trace-warnings ...` to show where the warning was created)
 
 ###############################

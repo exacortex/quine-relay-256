@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-Render assets/terminal-demo.gif (and inspection PNG keyframes) depicting
+Render assets/terminal-demo.gif (and optional inspection PNG keyframes) depicting
 tools/relay_ui.py running across the 256-step A-Z relay.
-Usage: python3 tools/render_demo_gif.py [sizes.json] [out/terminal-demo.gif]
+Usage: python3 tools/render_demo_gif.py [sizes.json] [out/terminal-demo.gif] [--keyframes-dir DIR]
 """
 
+import argparse
 import json
 import math
 import os
@@ -12,7 +13,7 @@ import sys
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
-DEFAULT_JSON = r"D:\DrawnWithCode\_tmp\qr256_sizes.json"
+DEFAULT_JSON = os.environ.get("QR256_SIZES_JSON", os.path.join(ROOT, "sizes.json"))
 
 BG = (20, 19, 17)         # Dark warm terminal (#141311)
 BAR_BG = (32, 30, 27)
@@ -32,54 +33,54 @@ SNIPPETS = {
         "aspect Q{static byte[]D;static int P;before():execution(void QR.main(..)){init();}}",
     ]),
     24: ("QR.chpl", "Chapel -> Chef", "fork-128", [
-        'use IO;proc main(){var s="""...',
-        "write(s);}",
-        "# Emitting 2,442,046-byte Chef recipe payload...",
+        "use IO;const s='''\"module QR",
+        "import StdEnv",
+        "Start w   # 330,433 B Chapel -> 2,430,001 B Chef",
     ]),
     59: ("QR.flix", "Flix -> Forth", "fork-128", [
-        "def main(): Unit \\ IO =",
-        '    let s = "...";',
-        "    Console.print(s)",
+        "import java.lang.System",
+        "def main(): Unit \\ IO = {",
+        'let out = System.out; out.print("VARIABLE Q1 ...',
     ]),
     105: ("QR.jsfuck", "JSFuck -> Julia", "mame-128", [
-        "[][(![]+[])[+[]]+(![]+[])[!+[]+!+[]]+(![]+[])[+!+[]]+(!![]+[])[+[]]][([][(![]+[])...",
-        "+(+!+[]+[+!+[]]+(!![]+[])[!+[]+!+[]+!+[]]+[!+[]+!+[]]+[+[]])+[])[+!+[]]+...",
-        "(16,740,100 bytes strictly using []()!+)",
+        "[][(![]+[])[[+!+[]]]+(!![]+[])[[+[]]]][([][(![]+[])[[+!+[]]]+(!![]+[])[[+[]]]]+",
+        "[])[[+!+[]+!+[]+!+[]]]+([][(![]+[])[[+!+[]]]+...",
+        "(16,631,347 bytes strictly using []()!+)",
     ]),
     127: ("QR.mb", "Malbolge Unshackled -> Mathics", "fork-128", [
-        "(=<`#9]~6ZY327Uv4-QsqpMn&+Ij\"'E%e{Ab~w=_:]Kw%o44Uqp0/Q?xNvL:`H%c#DD2^WV>gY;Nj3?",
-        "(&%$#\"!~}|{zyxwvutsrqponmlkjihgfedcba`_^]\\[ZYXWVUTSRQPONMLKJIHGFEDCBA@?>=<;:987",
-        "(3,080,162 bytes · zero '/' ops · dual CC0 parity)",
+        "btOA#98=<}:W8yx/vQ,b*<(L]+$)(iDCfA\"?aw=;z\\q%5tVVUjo{m,>**hJJ%dFF!mB^|zUy=;*)...",
+        "ts7R^nIH00/{VgeS(b=&_@]o=<}:32Uww...",
+        "(3,062,113 bytes · stdin-invariant · dual CC0 parity)",
     ]),
     167: ("QR.ppm", "Piet -> Pike", "mame-128", [
-        "P6  432029 128 255   [165,899,154 bytes raw RGB PPM codels]",
-        "000000 ffffff 00c0ff c000ff ff0000 00ff00 c0c000 ...",
+        "P6  430121 128 255   [165,166,482 bytes raw RGB PPM codels]",
+        "ffc0c0 ff0000 ffc0ff ffc0c0 ff0000 ffc0ff ... [npiet codels]",
         "$ npiet QR.ppm > QR.pike",
     ]),
     201: ("QR.spl", "Shakespeare -> Simula", "mame-128", [
         "The Relay of Quine.",
-        "Ajax, a young man.   Ford, a trustworthy old man.",
-        "[Enter Ajax and Ford]  Ajax: Thou art as bad as the sum of a cat and a...",
+        "Ajax, a man.",
+        "Ford, a man.   Act i: Quine.",
     ]),
     222: ("QR.tal", "Uxntal -> V", "fork-128", [
         "|0100 ;pre ;p JSR2 ;z @l DUP2 ;ze EQU2 ;d JCN2 LDAk #00 STZ INC2...",
-        "@t 41 42 43 44 45 46 47 48 ...   (ROM 45,626 B / 65,280 B)",
+        "@t 41 42 43 44 45 46 47 48 ...   (ROM 45,456 B / 65,280 B)",
         "$ uxnasm QR.tal QR.rom && uxncli QR.rom > QR.vlang.v",
     ]),
     240: ("QR.z80", "Z80 asm -> Zig", "fork-128", [
         " org 0100h / ld hl,msg / loop: ld a,(hl) / or a / jr z,done / call 5",
-        ' db "const s=@import(\\"std\\");pub fn main()!void{..." (COM 50,152 B / 64,991 B)',
+        ' db "const s=@import(\\"std\\");pub fn main()!void{..." (COM 49,987 B / 64,991 B)',
         "$ z80asm QR.z80 -o qr.com && tnylpo -b qr.com < /dev/null > QR.zig",
     ]),
     244: ("QR.s65", "6502 asm -> A+", "fork-128", [
         ' .byt "sim65",2,0,2,$00,$02,$00,$02  * = $0200  ldx #$ff  txs  jsr emit',
-        ' .byt ".global _start",".text",10,"_start:",10,...  (BIN 45,842 B / 65,012 B)',
+        ' .byt ".global _start",".text",10,"_start:",10,...  (BIN 45,787 B / 65,012 B)',
         "$ xa -o QR.o65 QR.s65 && sim65 QR.o65 > QR.aplus.a",
     ]),
     254: ("QR.arnoldc", "ArnoldC -> Arturo", "fork-128", [
-        "IT'S SHOWTIME   /   DO IT NOW m0",
-        'TALK TO THE HAND "s: {:import stdlib..."',
-        "YOU HAVE BEEN TERMINATED",
+        "IT'S SHOWTIME",
+        "DO IT NOW m0",
+        "YOU HAVE BEEN TERMINATED / LISTEN TO ME VERY CAREFULLY m0 ...",
     ]),
     256: ("QR.cc", "AspectC++ -> AspectJ", "fork-128", [
         "#include<cstdio>",
@@ -144,15 +145,15 @@ def render_frame(runs, tick: int, cur_step: int, f_m, f_b, f_s, f_vm, f_vb, f_he
         dr.rounded_rectangle((bx0, by0, bx1, by1), radius=8, fill=(24, 23, 20), outline=BRASS, width=2)
         dr.line([(bx0, by0 + 52), (bx1, by0 + 52)], fill=BRASS, width=1)
         dr.ellipse((bx0 + 20, by0 + 19, bx0 + 34, by0 + 33), fill=GREEN)
-        dr.text((bx0 + 44, by0 + 17), "QUINE RELAY 256 — VERIFIED ROUND-TRIP", fill=GREEN, font=f_vb)
+        dr.text((bx0 + 44, by0 + 17), "QUINE RELAY 256 — VISUALIZER SUMMARY", fill=GREEN, font=f_vb)
 
         lines = [
             ("Steps:",   "256 / 256 Strict A–Z (128 upstream + 128 fork)"),
             ("Match:",   "diff -s QR.aj QR2.aj -> identical (54,812 B)"),
             ("Hashes:",  "sha256sum --quiet -c SHA256SUMS -> 256/256 OK"),
-            ("Peak:",    "158.21 MiB (#167 Piet) · 27.6 MiB (Shakespeare)"),
-            ("16-bit:",  "6502 45,842 B · Z80 50,152 B · Uxntal 45,626 B"),
-            ("QR.aj:",   "sha256: 0c88b16f... · lean 53.5 KiB pure seed"),
+            ("Peak:",    "157.52 MiB (#167 Piet) · 27.5 MiB (Shakespeare)"),
+            ("16-bit:",  "6502 45,787 B · Z80 49,987 B · Uxntal 45,456 B"),
+            ("QR.aj:",   "sha256: 6dedce9b... · lean 53.5 KiB pure seed"),
         ]
         y = by0 + 78
         for k, v in lines:
@@ -291,9 +292,17 @@ def render_frame(runs, tick: int, cur_step: int, f_m, f_b, f_s, f_vm, f_vb, f_he
 
 
 def main() -> int:
-    json_path = sys.argv[1] if len(sys.argv) > 1 else DEFAULT_JSON
-    out_gif = sys.argv[2] if len(sys.argv) > 2 else os.path.join(ROOT, "assets", "terminal-demo.gif")
-    os.makedirs(os.path.dirname(out_gif), exist_ok=True)
+    ap = argparse.ArgumentParser(description="Render assets/terminal-demo.gif from measured 256-step sizes.")
+    ap.add_argument("json_path", nargs="?", default=DEFAULT_JSON)
+    ap.add_argument("out_gif", nargs="?", default=os.path.join(ROOT, "assets", "terminal-demo.gif"))
+    ap.add_argument("--keyframes-dir", default="", help="Optional directory to write demo_keyframe.png and demo_victory.png")
+    args = ap.parse_args()
+    json_path = args.json_path
+    out_gif = args.out_gif
+    kf_dir = args.keyframes_dir
+    os.makedirs(os.path.dirname(os.path.abspath(out_gif)), exist_ok=True)
+    if kf_dir:
+        os.makedirs(kf_dir, exist_ok=True)
 
     with open(json_path, "r", encoding="utf-8") as fh:
         runs = json.load(fh)["run_steps"]
@@ -322,13 +331,14 @@ def main() -> int:
             fr = render_frame(runs, tick, step, f_m, f_b, f_s, f_vm, f_vb, victory=False)
             frames.append(fr)
             durations.append(160)
-            if step == 167 and not keyframe_saved:
-                fr.save(r"D:\DrawnWithCode\_tmp\demo_keyframe.png")
+            if step == 167 and kf_dir and not keyframe_saved:
+                fr.save(os.path.join(kf_dir, "demo_keyframe.png"))
                 keyframe_saved = True
             tick += 1
 
     v_fr = render_frame(runs, tick, 256, f_m, f_b, f_s, f_vm, f_vb, f_hero=f_hero, victory=True)
-    v_fr.save(r"D:\DrawnWithCode\_tmp\demo_victory.png")
+    if kf_dir:
+        v_fr.save(os.path.join(kf_dir, "demo_victory.png"))
     frames.append(v_fr)
     durations.append(3200)
 

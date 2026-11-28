@@ -1910,16 +1910,16 @@ end
 class Kipple < CodeGen
   Name = "Kipple"
   File = "QR.kpl"
-  Cmd = "cipple QR.kpl > OUTFILE"
+  Cmd = "cipple QR.kpl < /dev/null > OUTFILE"
   Apt = [nil]
-  Code = %q(((PREV).scan(/[\x00-\x09\x0b-\x21\x23-\x5a\x5e-\x7f]+|./m).map{|p3kc|p3kc.size==1&&"\x0a\x22\x5b\x5c\x5d".index(p3kc) ? "#{p3kc.ord}>i" : "i<\x22#{p3kc}\x22"}*" "+" (i i>o)"))
+  Code = %q(((PREV).scan(/[\x00-\x09\x0b-\x21\x23-\x5a\x5e-\x7f]+|./m).map{|p3kc|p3kc.size==1&&"\x0a\x22\x5b\x5c\x5d".index(p3kc) ? "#{p3kc.ord}>a" : "a<\x22#{p3kc}\x22"}*" "+" (a a>o)"))
   def check(prev)
     raise "Kipple: non-ASCII" unless prev.ascii_only?
   end
 end
 
 class K < CodeGen
-  Name = "K (ngn/k)"
+  Name = "K"
   File = "QR.k.k"
   Cmd = "ngnk QR.k.k < /dev/null > OUTFILE"
   Apt = [nil]
